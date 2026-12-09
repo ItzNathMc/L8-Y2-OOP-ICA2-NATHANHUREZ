@@ -14,6 +14,23 @@ public sealed abstract class Ticket permits BugReport, FeatureRequest, Incident{
 
     public Ticket(int id, Priority priority, Status status, LocalDateTime postedDateTime, Agent agent, Set<String> tags)
     {
+        if (priority == null) {
+            throw new IllegalArgumentException("priority cannot be null !");
+        }
+        if (status == null) {
+            throw new IllegalArgumentException("status cannot be null !");
+        }
+        if (postedDateTime == null) {
+            throw new IllegalArgumentException("postedDateTime cannot be null !");
+        }
+        if (tags == null) {
+            throw new IllegalArgumentException("tags cannot be null !");
+        }
+        if (id < 1)
+        {
+            throw new IllegalArgumentException("ID cannot be lower than 1 !");
+        }
+
         this.id = id;
         this.priority = priority;
         this.status = status;
@@ -21,6 +38,8 @@ public sealed abstract class Ticket permits BugReport, FeatureRequest, Incident{
         this.agent = agent;
         this.tags = new HashSet<>(tags);
     }
+
+
 
 
 }
