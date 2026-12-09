@@ -76,6 +76,12 @@ public sealed abstract class Ticket permits BugReport, FeatureRequest, Incident{
         return false;
     }
 
+    @Override
+    public final int hashCode()
+    {
+        return this.id;
+    }
+
 
 
 
