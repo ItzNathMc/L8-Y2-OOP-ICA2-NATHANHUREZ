@@ -38,6 +38,43 @@ public sealed abstract class Ticket permits BugReport, FeatureRequest, Incident{
         this.agent = agent;
         this.tags = new HashSet<>(tags);
     }
+    public int getId()
+    {
+        return this.id;
+    }
+
+    public Set<String> getTags()
+    {
+        return new HashSet<>(this.tags);
+    }
+
+    public Priority getPriority()
+    {
+        return this.priority;
+    }
+
+    public Status getStatus()
+    {
+        return this.status;
+    }
+    public LocalDateTime getPostedDateTime()
+    {
+        return this.postedDateTime;
+    }
+
+    @Override
+    public final boolean equals(Object obj)
+    {
+        if (obj instanceof Ticket)
+        {
+            Ticket otherTicket = (Ticket) obj;
+            if (this.id == otherTicket.getId())
+            {
+                return true;
+            }
+        }
+        return false;
+    }
 
 
 
