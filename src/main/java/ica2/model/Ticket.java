@@ -62,6 +62,19 @@ public sealed abstract class Ticket permits BugReport, FeatureRequest, Incident{
         return this.postedDateTime;
     }
 
+    protected int baseEffort()
+    {
+        return 5;
+    }
+
+    protected abstract int effortAdjustment();
+
+    public final int effortEstimate()
+    {
+        return baseEffort()+effortAdjustment();
+    }
+
+
     @Override
     public final boolean equals(Object obj)
     {
