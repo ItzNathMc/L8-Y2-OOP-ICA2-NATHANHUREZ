@@ -8,16 +8,6 @@ Aoife Byrne - L8 Year 2 - COMP C8Z03 Object-Oriented Programming
 
 ```mermaid
 classDiagram
-    accTitle: ...
-    accDescr: ...
-```
-
-**Diagram description.** ...
-
-## Workflow diagram
-
-```mermaid
-classDiagram
     accTitle: Diagram
     accDescr: Ticket main class with its sub classes
 
@@ -66,6 +56,14 @@ Ticket <|-- FeatureRequest
 Ticket <|-- Incident
 Ticket --> Priority
 Ticket --> Status
+```
+
+**Diagram description.** ...
+
+## Workflow diagram
+
+```mermaid
+
 ```
 
 **Diagram description.** ...
