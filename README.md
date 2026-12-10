@@ -17,9 +17,55 @@ classDiagram
 ## Workflow diagram
 
 ```mermaid
-stateDiagram-v2
-    accTitle: ...
-    accDescr: ...
+classDiagram
+    accTitle: Diagram
+    accDescr: Ticket main class with its sub classes
+
+    class Ticket {
+<<sealed abstract>>
+-int id
+-Status status
+-LocalDateTime postedDateTime
+-Agent agent
+-Set<String> tags
++Ticket()
++getId() String
++getTags() Set<String>
++getStatus() Status
++getPostedDateTime() LocalDateTime
+}
+class BugReport {
+<<final>>
+-reproduced boolean
+}
+class FeatureRequest {
+<<final>>
+-complexity int
+}
+class Incident {
+<<final>>
++severity int
+}
+class Priority {
+<<enumeration>>
+LOW
+MEDIUM
+HIGH
+CRITICAL
+}
+class Status{
+<<enumeration>>
+OPEN
+IN_PROGRESS
+BLOCKED
+DONE
+}
+
+Ticket <|-- BugReport
+Ticket <|-- FeatureRequest
+Ticket <|-- Incident
+Ticket --> Priority
+Ticket --> Status
 ```
 
 **Diagram description.** ...
